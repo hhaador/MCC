@@ -264,3 +264,29 @@ if (document.body.dataset.page === 'invoice' && !savedEmail) {
   const accessField = document.getElementById('invoiceAccessEmail');
   if (accessField) accessField.focus();
 }
+
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNavigation = document.getElementById('main-navigation');
+
+if (menuToggle && mainNavigation) {
+  const setMenuOpen = (isOpen) => {
+    mainNavigation.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  mainNavigation.addEventListener('click', (event) => {
+    if (event.target instanceof HTMLAnchorElement) setMenuOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+}
