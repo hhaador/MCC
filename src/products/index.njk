@@ -1,0 +1,9 @@
+---
+layout: layout.njk
+title: Electrical Products & Equipment
+description: Electrical components and industrial equipment sourcing including circuit breakers, contactors, soft starters, drives and protection devices.
+permalink: /products/
+---
+<section class="page-hero"><div class="container"><p class="eyebrow">PRODUCTS & SOURCING</p><h1>Electrical equipment for industrial applications.</h1><p>Tell us your required manufacturer, model, ratings and quantity for sourcing support.</p></div></section><section class="section"><div class="container"><div class="row g-4">
+{% for p in products %}<div class="col-md-6 col-lg-4"><div class="content-card p-4 h-100"><p class="eyebrow">PRODUCT CATEGORY</p><h2 class="h5">{{p.title}}</h2><p>{{p.description}}</p><a href="/request-quotation/">Enquire about this category →</a></div></div>{% endfor %}
+</div></div></section>

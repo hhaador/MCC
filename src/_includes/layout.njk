@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if title %}{{title}} | {% endif %}{{site.name}}</title>
+<meta name="description" content="{{description or site.description}}">
+<meta name="robots" content="{{robots or 'index,follow'}}">
+<link rel="canonical" href="{{canonical or site.url + page.url}}">
+{% if redirect %}<meta http-equiv="refresh" content="0;url={{redirect}}">{% endif %}
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="{{ogType or 'website'}}"><meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{% if title %}{{title}} | {% endif %}{{site.name}}">
+<meta property="og:description" content="{{description or site.description}}"><meta property="og:url" content="{{site.url}}{{page.url}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/assets/css/mcc.css" rel="stylesheet">
+{% if schema %}<script type="application/ld+json">{{schema | safe}}</script>{% endif %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg navbar-dark mcc-nav sticky-top"><div class="container">
+<a class="navbar-brand fw-bold" href="/"><span class="brand-mark">M</span> MCC <small class="d-block brand-sub">MOTION CONTROLS CORPORATION</small></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="/about/">Company</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="/solutions/" data-bs-toggle="dropdown">Solutions</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="/solutions/power-distribution/">Power distribution</a></li><li><a class="dropdown-item" href="/solutions/industrial-automation/">Industrial automation</a></li><li><a class="dropdown-item" href="/solutions/battery-storage/">Battery storage</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="/products/">Products</a></li><li class="nav-item"><a class="nav-link" href="/projects/">Projects</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="/knowledge/" data-bs-toggle="dropdown">Knowledge</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="/blog/">Blog</a></li><li><a class="dropdown-item" href="/news/">Industry news</a></li><li><a class="dropdown-item" href="/knowledge/">Technical guides</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="https://forum.mcontrolsco.com/">Forum</a></li><li class="nav-item ms-lg-2"><a class="btn btn-accent btn-sm" href="/request-quotation/">Request a quote</a></li>
+</ul></div></div></nav>
+<main id="main">{{content | safe}}</main>
+<footer class="mcc-footer mt-5"><div class="container py-5"><div class="row g-4">
+<div class="col-lg-4"><h2 class="h4 text-white">MCC</h2><p class="text-light-emphasis">{{site.tagline}}</p><p class="small text-light-emphasis">{{site.description}}</p></div>
+<div class="col-6 col-lg-2"><h3 class="h6 text-white">Solutions</h3><a href="/solutions/power-distribution/">Power distribution</a><a href="/solutions/industrial-automation/">Automation</a><a href="/solutions/battery-storage/">Battery storage</a></div>
+<div class="col-6 col-lg-2"><h3 class="h6 text-white">Resources</h3><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/knowledge/">Knowledge hub</a><a href="https://forum.mcontrolsco.com/">Forum</a></div>
+<div class="col-lg-4"><h3 class="h6 text-white">Contact MCC</h3><p class="text-light-emphasis small">{{site.address}}</p><a href="mailto:{{site.email}}">{{site.email}}</a><a href="tel:{{site.phone}}">{{site.phone}}</a><a class="btn btn-accent mt-3" href="/request-quotation/">Discuss your project</a></div>
+</div><hr class="border-secondary"><div class="d-flex flex-wrap justify-content-between small text-light-emphasis"><span>© {{site.name}}. All rights reserved.</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script src="/assets/js/mcc.js" defer></script>
+</body></html>

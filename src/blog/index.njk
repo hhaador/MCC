@@ -1,0 +1,7 @@
+---
+layout: layout.njk
+title: MCC Engineering Blog
+description: Technical articles on electrical engineering, power distribution, industrial automation and energy storage.
+permalink: /blog/
+---
+<section class="page-hero"><div class="container"><p class="eyebrow">MCC BLOG</p><h1>Engineering knowledge for industry.</h1><p>Practical technical explainers, application guides and engineering perspectives.</p></div></section><section class="section"><div class="container"><div class="row g-4">{% for post in collections.blog %}<div class="col-md-6 col-lg-4">{% include "card.njk" %}</div>{% else %}<div class="col-12"><p>New technical articles will be published here. Visit the <a href="/admin/">content dashboard</a> to add a post.</p></div>{% endfor %}</div></div></section>

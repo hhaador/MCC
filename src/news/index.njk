@@ -1,0 +1,7 @@
+---
+layout: layout.njk
+title: Electrical & Energy Industry News
+description: Industry news and updates covering electrical engineering, power systems, energy storage and industrial automation.
+permalink: /news/
+---
+<section class="page-hero"><div class="container"><p class="eyebrow">INDUSTRY NEWS</p><h1>Developments across electrical energy and automation.</h1><p>News summaries and analysis with clear attribution to original sources.</p></div></section><section class="section"><div class="container"><div class="row g-4">{% for post in collections.news %}<div class="col-md-6 col-lg-4">{% include "card.njk" %}</div>{% else %}<div class="col-12"><p>Industry updates will appear here as the editorial team publishes verified stories.</p></div>{% endfor %}</div></div></section>

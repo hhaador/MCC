@@ -1,0 +1,7 @@
+---
+layout: layout.njk
+title: Electrical Engineering Knowledge Hub
+description: MCC knowledge hub for electrical fundamentals, panel design, protection, industrial automation and battery energy storage.
+permalink: /knowledge/
+---
+<section class="page-hero"><div class="container"><p class="eyebrow">KNOWLEDGE HUB</p><h1>Understand the systems that power industry.</h1><p>Technical learning resources for engineers, technicians, buyers and students.</p></div></section><section class="section"><div class="container"><div class="row g-4">{% for post in collections.knowledge %}<div class="col-md-6 col-lg-4">{% include "card.njk" %}</div>{% else %}<div class="col-12"><p>Knowledge guides are being prepared. Use the CMS to publish your first technical guide.</p></div>{% endfor %}</div></div></section>

@@ -1,0 +1,51 @@
+backend:
+  name: github
+  repo: hhaador/MCC
+  branch: main
+  # For production, configure GitHub OAuth using a trusted OAuth proxy or
+  # your hosting/deployment provider's supported authentication integration.
+  # Never place a GitHub client secret or access token in this file.
+  base_url: https://YOUR-OAUTH-PROXY.example.com
+  auth_endpoint: auth
+
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+publish_mode: editorial_workflow
+site_url: https://mcontrolsco.com
+display_url: https://mcontrolsco.com
+
+collections:
+  - name: blog
+    label: Blog articles
+    folder: src/blog/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Publish date, name: date, widget: datetime}
+      - {label: Description, name: description, widget: text}
+      - {label: Category, name: category, widget: string, required: false}
+      - {label: Featured image, name: image, widget: image, required: false}
+      - {label: Body, name: body, widget: markdown}
+  - name: news
+    label: Industry news
+    folder: src/news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Headline, name: title, widget: string}
+      - {label: Publication date, name: date, widget: datetime}
+      - {label: Summary, name: description, widget: text}
+      - {label: Original source URL, name: source_url, widget: string}
+      - {label: Body, name: body, widget: markdown}
+  - name: knowledge
+    label: Knowledge guides
+    folder: src/knowledge/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Description, name: description, widget: text}
+      - {label: Category, name: category, widget: string}
+      - {label: Body, name: body, widget: markdown}

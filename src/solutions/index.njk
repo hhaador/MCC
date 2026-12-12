@@ -1,0 +1,9 @@
+---
+layout: layout.njk
+title: Engineering Solutions
+description: Explore MCC power distribution, industrial automation, battery energy storage and electrical engineering solutions.
+permalink: /solutions/
+---
+<section class="page-hero"><div class="container"><p class="eyebrow">ENGINEERING SOLUTIONS</p><h1>Integrated electrical and automation solutions.</h1><p>Engineering support for industrial power, control and energy applications.</p></div></section><section class="section"><div class="container"><div class="row g-4">
+{% for item in solutions %}<div class="col-md-6 col-lg-4"><div class="content-card p-4 h-100"><p class="eyebrow">{{item.label}}</p><h2 class="h4">{{item.title}}</h2><p>{{item.description}}</p><a href="{{item.url}}">Explore →</a></div></div>{% endfor %}
+</div></div></section>
