@@ -1,5 +1,76 @@
 const AUTHORIZED_EMAILS = ['hhaador24@gmail.com', 'maksudr.mr@gmail.com'];
 
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNavigation = document.querySelector('.site-header .nav-links');
+
+if (menuToggle && mainNavigation) {
+  const closeMenu = () => {
+    mainNavigation.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+  };
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNavigation.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  mainNavigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+}
+
+const leadForm = document.querySelector('#leadForm[data-form="lead"]');
+if (leadForm) {
+  leadForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!leadForm.reportValidity()) return;
+
+    const formData = new FormData(leadForm);
+    const name = formData.get('name')?.toString().trim() || 'Website enquiry';
+    const details = [...formData.entries()]
+      .map(([field, value]) => `${field}: ${value.toString().trim() || 'Not provided'}`)
+      .join('\n');
+    const subject = encodeURIComponent(`Website enquiry from ${name}`);
+    const body = encodeURIComponent(`Hello MCC,\n\n${details}\n\nSent from mcontrolsco.com`);
+    const status = document.getElementById('formStatus');
+
+    if (status) {
+      status.textContent = 'Opening your email app. If it does not open, email info@mcontrolsco.com.';
+      status.className = 'form-status show';
+    }
+
+    window.location.href = `mailto:info@mcontrolsco.com?subject=${subject}&body=${body}`;
+  });
+}
+
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const articleSearch = document.getElementById('articleSearch');
+const articleCards = [...document.querySelectorAll('#articleGrid .article-card')];
+const emptyState = document.getElementById('emptyState');
+
+if (articleSearch && emptyState) {
+  articleSearch.addEventListener('input', () => {
+    const query = articleSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    articleCards.forEach((card) => {
+      const matches = card.textContent.toLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    emptyState.classList.toggle('hidden', visibleCount > 0);
+  });
+}
+
 const formatCurrency = (value) => {
   const numeric = Number(value) || 0;
   return new Intl.NumberFormat('en-US').format(numeric);
